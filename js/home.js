@@ -112,7 +112,7 @@
     a.className = "sitem";
     // ogni voce porta alla pagina dedicata del servizio: è lì che sta
     // il testo lungo che Google legge
-    a.href = s.target + ".html";
+    a.href = s.target;
     a.textContent = s.name;
     a.style.setProperty("--i", i);
     row.appendChild(a);
@@ -178,7 +178,7 @@
 
     const more = document.createElement("a");
     more.className = "spanel-more";
-    more.href = s.target + ".html";
+    more.href = s.target;
     more.textContent = s.name;      // il nome del servizio, cliccabile
     inner.appendChild(more);
 

@@ -33,8 +33,9 @@ def chiave():
 BASE = open(".claude/sito-base.txt").read().strip().rstrip("/") + "/"
 
 def indirizzo(f):
-    # stessi indirizzi di canonical e sitemap: index.html -> cartella
-    return BASE + (f[:-len("index.html")] if f.endswith("index.html") else f)
+    # stessi indirizzi di canonical e sitemap: index.html -> cartella, le
+    # altre pagine senza .html
+    return BASE + (f[:-len("index.html")] if f.endswith("index.html") else f[:-len(".html")])
 
 def pulita(t):
     # stamp-assets.py cambia ?v= in tutte le pagine a ogni costruzione:

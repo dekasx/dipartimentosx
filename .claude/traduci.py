@@ -52,18 +52,20 @@ def percorsi(testo):
 
 def indirizzi(testo, slug, base):
     """canonical, og:url e dati strutturati puntano alla pagina inglese."""
-    it_url = base + "/" if slug == "index" else base + "/" + slug + ".html"
-    en_url = base + "/en/" if slug == "index" else base + "/en/" + slug + ".html"
+    it_url = base + "/" if slug == "index" else base + "/" + slug
+    en_url = base + "/en/" if slug == "index" else base + "/en/" + slug
     # prima le pagine specifiche, poi la home (che è un prefisso di tutte)
     for s in sorted(PAGINE, key=len, reverse=True):
-        testo = testo.replace(base + "/" + s + ".html", base + "/en/" + s + ".html")
+        # indirizzi senza .html, come li scrive Netlify nei link; il nome deve
+        # finire lì, per non toccare un indirizzo che inizia soltanto uguale
+        testo = re.sub(re.escape(base + "/" + s) + r"(?![\w./-])", base + "/en/" + s, testo)
     testo = testo.replace('"' + base + '/"', '"' + base + '/en/"')
     testo = testo.replace('"' + base + '/#', '"' + base + '/en/#')
     return testo, it_url, en_url
 
 def alternate(slug, base):
-    it_url = base + "/" if slug == "index" else base + "/" + slug + ".html"
-    en_url = base + "/en/" if slug == "index" else base + "/en/" + slug + ".html"
+    it_url = base + "/" if slug == "index" else base + "/" + slug
+    en_url = base + "/en/" if slug == "index" else base + "/en/" + slug
     return ('  <link rel="alternate" hreflang="it" href="%s">\n'
             '  <link rel="alternate" hreflang="en" href="%s">\n'
             '  <link rel="alternate" hreflang="x-default" href="%s">\n' % (it_url, en_url, it_url))
@@ -212,7 +214,7 @@ def main():
         voci = []
         for slug in PAGINE:
             if not os.path.exists(os.path.join(ROOT, slug + ".html")): continue
-            loc = base + "/en/" if slug == "index" else base + "/en/" + slug + ".html"
+            loc = base + "/en/" if slug == "index" else base + "/en/" + slug
             voci.append('  <url><loc>%s</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>\n' % (loc, oggi))
         x = x.replace("</urlset>", "".join(voci) + "</urlset>")
         # ogni costruzione riscrive tutte le pagine (almeno la versione di css

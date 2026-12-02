@@ -173,7 +173,12 @@ token vede un solo bucket): si elenca con `rclone lsf r2:dipartimentosx-video/pr
 - Ciò che si clicca è un `<a>` o un `<button>` con un nome leggibile, mai un
   `div` o un `li` con un gestore di click: un agente legge l'albero di
   accessibilità e non riconosce come cliccabile ciò che non lo dichiara.
-- Ogni progetto ha un indirizzo diretto: `catalogue.html#slug` apre la scheda.
+- Ogni progetto ha un indirizzo diretto: `catalogue#slug` apre la scheda.
+- **Indirizzi ufficiali senza `.html`** (`/about`, `/en/about`): canonical,
+  `hreflang`, `og:url`, sitemap, dati strutturati e `llms.txt`. Netlify toglie
+  `.html` dai link dell'HTML pubblicato, quindi devono coincidere. Nei file
+  locali i link restano `about.html`; quelli creati da JavaScript vanno scritti
+  già senza, perché Netlify non li tocca.
 - `llms.txt` nella radice riassume il sito; lo genera `seo-catalogo.py`, non
   va scritto a mano.
 

@@ -56,7 +56,7 @@ def elementi():
             base = {
                 "name": nome,
                 "description": descr,
-                "url": SITO + "catalogue.html#" + p["slug"],
+                "url": SITO + "catalogue#" + p["slug"],
                 # Google vuole qui l'oggetto completo, non un rimando con @id
                 "creator": {"@type": "Organization", "name": "Dipartimento SX",
                             "url": SITO, "@id": SITO + "#organizzazione"},
@@ -151,22 +151,22 @@ def llms():
     r += chi_siamo() + [""]
     r += ["Sito in italiano; versione inglese completa su %sen/" % SITO, "", "## Servizi", ""]
     for slug in SERVIZI:
-        r.append("- [%s](%s%s.html): %s" % (titolo_servizio(slug + ".html"), SITO, slug,
+        r.append("- [%s](%s%s): %s" % (titolo_servizio(slug + ".html"), SITO, slug,
                                             meta_descrizione(slug + ".html")))
     r += ["", "## Catalogo dei lavori", "",
           "Ogni progetto ha un indirizzo diretto che apre la sua scheda con il video.", ""]
     for p in nel_catalogo():
         righe = scheda(p)
-        r.append("- [%s](%scatalogue.html#%s)%s" % (testo(p["title"]), SITO, p["slug"],
+        r.append("- [%s](%scatalogue#%s)%s" % (testo(p["title"]), SITO, p["slug"],
                                                      (": " + righe[0]) if len(righe) == 1 else ""))
         if len(righe) > 1:
             r += ["  - " + x for x in righe]
     r += ["", "## Contatti", "",
           "- Email: info@dipartimentosx.com",
           "- Instagram: https://www.instagram.com/dipartimento.sx",
-          "- [Pagina contatti](%scontact.html)" % SITO,
-          "- [Chi siamo](%sabout.html)" % SITO,
-          "- [Privacy](%sprivacy.html)" % SITO, ""]
+          "- [Pagina contatti](%scontact)" % SITO,
+          "- [Chi siamo](%sabout)" % SITO,
+          "- [Privacy](%sprivacy)" % SITO, ""]
     io.open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write("\n".join(r))
     return len(r)
 

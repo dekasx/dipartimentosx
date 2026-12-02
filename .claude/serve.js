@@ -15,8 +15,10 @@ const TYPES = {
 
 http.createServer((req, res) => {
   const url = decodeURIComponent(req.url.split("?")[0]);
-  let file = path.join(ROOT, url === "/" ? "index.html" : url);
+  let file = path.join(ROOT, url.endsWith("/") ? url + "index.html" : url);
   if (!file.startsWith(ROOT)) { res.writeHead(403).end(); return; }
+  // come Netlify: /about apre about.html
+  if (!path.extname(file) && fs.existsSync(file + ".html")) file += ".html";
   fs.stat(file, (err, st) => {
     if (err || st.isDirectory()) { res.writeHead(404).end("not found"); return; }
 
